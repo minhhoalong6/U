@@ -1,0 +1,1034 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MathCipher — Codex Mathematicus & Cryptographia | by mhl_atp</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Crimson+Pro:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        display: ['"Playfair Display"', '"Cormorant Garamond"', 'serif'],
+                        serif: ['"Crimson Pro"', '"STIX Two Text"', 'Georgia', 'serif'],
+                        math: ['"STIX Two Text"', '"Crimson Pro"', 'Cambria Math', 'serif'],
+                        mono: ['"JetBrains Mono"', 'monospace']
+                    },
+                    colors: {
+                        paper: {
+                            cream: '#FAF8F5',
+                            ivory: '#FFFFFF',
+                            tinted: '#F4EFE6',
+                            border: '#D8D0C3',
+                            borderDark: '#B8AE9E'
+                        },
+                        ink: {
+                            primary: '#1A1A1A',
+                            secondary: '#524D47',
+                            muted: '#78716A',
+                            crimson: '#8B1E1E',
+                            crimsonHover: '#6F1616',
+                            navy: '#1E3A5F',
+                            navyHover: '#142945'
+                        }
+                    },
+                    boxShadow: {
+                        manuscript: '0 6px 24px -4px rgba(26, 26, 26, 0.06), 0 1px 4px 0 rgba(26, 26, 26, 0.04)',
+                        card: '0 2px 10px rgba(26, 26, 26, 0.03)'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Nền giấy mỹ thuật trắng kem kèm lưới tọa độ milimet siêu nhạt */
+        body {
+            background-color: #FAF8F5;
+            background-image:
+                linear-gradient(to right, rgba(216, 208, 195, 0.34) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(216, 208, 195, 0.34) 1px, transparent 1px),
+                linear-gradient(to right, rgba(216, 208, 195, 0.16) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(216, 208, 195, 0.16) 1px, transparent 1px);
+            background-size: 80px 80px, 80px 80px, 16px 16px, 16px 16px;
+            color: #1A1A1A;
+        }
+
+        /* Thanh cuộn thanh lịch theo tông giấy cổ điển */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F4EFE6;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #C4B9A8;
+            border-radius: 3px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #8B1E1E;
+        }
+
+        /* Đường kẻ hoa văn học thuật cổ điển */
+        .academic-divider {
+            display: flex;
+            align-items: center;
+            text-align: center;
+            color: #8B1E1E;
+        }
+        .academic-divider::before,
+        .academic-divider::after {
+            content: '';
+            flex: 1;
+            border-bottom: 1px solid #D8D0C3;
+        }
+        .academic-divider:not(:empty)::before {
+            margin-right: 1rem;
+        }
+        .academic-divider:not(:empty)::after {
+            margin-left: 1rem;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between font-serif antialiased selection:bg-[#8B1E1E]/15 selection:text-[#8B1E1E]">
+
+    <!-- ===================================================================
+         PHẦN ĐẦU TRANG: KHUNG BẢN THẢO HỌC THUẬT CỔ ĐIỂN
+    ==================================================================== -->
+    <header class="pt-6 pb-4 px-4 sm:px-6">
+        <div class="max-w-5xl mx-auto">
+            <div class="relative bg-paper-ivory border-2 border-double border-paper-borderDark rounded-xl px-6 py-5 sm:px-10 sm:py-6 shadow-manuscript text-center">
+                <!-- Hoa văn 4 góc khung cổ điển -->
+                <span class="absolute top-2.5 left-2.5 w-3.5 h-3.5 border-t-2 border-l-2 border-ink-crimson/70 rounded-tl-sm pointer-events-none"></span>
+                <span class="absolute top-2.5 right-2.5 w-3.5 h-3.5 border-t-2 border-r-2 border-ink-crimson/70 rounded-tr-sm pointer-events-none"></span>
+                <span class="absolute bottom-2.5 left-2.5 w-3.5 h-3.5 border-b-2 border-l-2 border-ink-crimson/70 rounded-bl-sm pointer-events-none"></span>
+                <span class="absolute bottom-2.5 right-2.5 w-3.5 h-3.5 border-b-2 border-r-2 border-ink-crimson/70 rounded-br-sm pointer-events-none"></span>
+
+                <!-- Huy hiệu phụ đề & chữ ký tác giả -->
+                <div class="inline-flex flex-wrap items-center justify-center gap-2 px-3.5 py-1 rounded-full bg-paper-tinted border border-paper-border text-xs tracking-widest uppercase text-ink-secondary mb-2.5">
+                    <span class="text-ink-crimson font-math font-bold">§</span>
+                    <span>Codex Mathematicus &amp; Cryptographia</span>
+                    <span class="text-paper-borderDark">•</span>
+                    <span class="font-display italic font-bold normal-case tracking-normal text-ink-crimson text-sm">by mhl_atp</span>
+                </div>
+
+                <!-- Tiêu đề chính -->
+                <h1 class="font-display text-3xl sm:text-4xl md:text-[42px] font-bold tracking-[0.16em] text-ink-primary uppercase leading-tight">
+                    MATHCIPHER
+                </h1>
+
+                <p class="mt-1.5 font-serif italic text-base sm:text-lg text-ink-secondary">
+                    Hệ Thống Mật Mã Biểu Thức Toán Học Song Ánh 1–1 Tuyệt Đối
+                </p>
+
+                <!-- Đường phân cách công thức -->
+                <div class="academic-divider max-w-md mx-auto mt-3 text-sm font-math">
+                    <span>sin(α) &nbsp;·&nbsp; (a+b)² &nbsp;·&nbsp; ∑ &nbsp;·&nbsp; ∫ &nbsp;·&nbsp; Q.E.D □</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===================================================================
+         NỘI DUNG CHÍNH: HAI Ô SOẠN THẢO ĐỐI XỨNG & THANH ĐIỀU KHIỂN
+    ==================================================================== -->
+    <main class="max-w-5xl w-full mx-auto px-4 sm:px-6 pb-8 flex-1 flex flex-col gap-4">
+
+        <!-- Thanh trạng thái tự kiểm chứng toàn vẹn -->
+        <div class="flex flex-wrap items-center justify-between gap-2 px-1 text-xs sm:text-sm text-ink-secondary">
+            <div id="integrityBadge" class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-paper-ivory border border-paper-border shadow-card">
+                <span class="inline-block w-2 h-2 rounded-full bg-emerald-700"></span>
+                <span>Từ điển song ánh <strong class="font-semibold text-ink-primary">216 ký tự độc nhất</strong> — Sẵn sàng 100%</span>
+            </div>
+
+            <label class="inline-flex items-center gap-2 cursor-pointer select-none bg-paper-ivory px-3 py-1 rounded-lg border border-paper-border shadow-card hover:border-ink-crimson/40 transition">
+                <input type="checkbox" id="autoSyncCheck" checked class="accent-[#8B1E1E] w-3.5 h-3.5 rounded cursor-pointer">
+                <span class="text-xs font-medium text-ink-primary">Tự động chuyển đổi tức thời</span>
+            </label>
+        </div>
+
+        <!-- Hai khung soạn thảo đối xứng -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+
+            <!-- Ô BÊN TRÁI: VĂN BẢN GỐC (PLAINTEXT) -->
+            <section class="relative bg-paper-ivory border border-paper-border focus-within:border-ink-navy/70 rounded-xl p-5 shadow-manuscript flex flex-col transition">
+                <span class="absolute top-2 left-2 w-2.5 h-2.5 border-t border-l border-paper-borderDark pointer-events-none"></span>
+                <span class="absolute top-2 right-2 w-2.5 h-2.5 border-t border-r border-paper-borderDark pointer-events-none"></span>
+
+                <div class="flex items-center justify-between pb-3 mb-3 border-b border-paper-border/80">
+                    <div>
+                        <span class="text-[11px] uppercase tracking-widest text-ink-muted block">Bản Thảo I — Plaintext</span>
+                        <h2 class="font-display text-lg font-bold text-ink-navy">
+                            Văn Bản Gốc
+                        </h2>
+                    </div>
+                    <div class="flex items-center gap-1.5">
+                        <button id="pastePlainBtn" type="button" class="px-2.5 py-1.5 rounded-lg bg-paper-tinted hover:bg-paper-border/50 border border-paper-border text-xs font-medium text-ink-primary transition flex items-center gap-1" title="Dán văn bản hoặc thử trích dẫn cổ điển">
+                            <i class="fa-regular fa-paste text-[11px]"></i>
+                            <span>Dán</span>
+                        </button>
+                        <button id="copyPlainBtn" type="button" class="px-2.5 py-1.5 rounded-lg bg-paper-tinted hover:bg-paper-border/50 border border-paper-border text-xs font-medium text-ink-primary transition flex items-center gap-1" title="Sao chép văn bản gốc">
+                            <i class="fa-regular fa-copy text-[11px]"></i>
+                            <span>Chép</span>
+                        </button>
+                        <button id="clearPlainBtn" type="button" class="px-2.5 py-1.5 rounded-lg bg-paper-tinted hover:bg-red-50 border border-paper-border hover:border-ink-crimson/40 text-xs font-medium text-ink-secondary hover:text-ink-crimson transition" title="Xóa trắng">
+                            Xóa
+                        </button>
+                    </div>
+                </div>
+
+                <textarea
+                    id="plainTextarea"
+                    rows="7"
+                    placeholder="Nhập văn bản tiếng Việt có dấu, chữ hoa/thường, số hoặc ký tự đặc biệt tại đây..."
+                    class="w-full flex-1 bg-paper-cream/70 border border-paper-border rounded-lg p-3.5 font-serif text-base sm:text-[17px] text-ink-primary placeholder-ink-muted/60 focus:outline-none focus:bg-paper-ivory focus:border-ink-navy/50 resize-none leading-relaxed transition"
+                ></textarea>
+
+                <div class="mt-2.5 flex items-center justify-between text-xs text-ink-muted">
+                    <span>Chuẩn hóa Unicode NFC nguyên bản</span>
+                    <span id="plainCount" class="font-mono font-medium text-ink-navy">0 ký tự</span>
+                </div>
+            </section>
+
+            <!-- Ô BÊN PHẢI: CHUỖI MÃ HÓA TOÁN HỌC (CIPHERTEXT) -->
+            <section class="relative bg-paper-ivory border border-paper-border focus-within:border-ink-crimson/70 rounded-xl p-5 shadow-manuscript flex flex-col transition">
+                <span class="absolute top-2 left-2 w-2.5 h-2.5 border-t border-l border-paper-borderDark pointer-events-none"></span>
+                <span class="absolute top-2 right-2 w-2.5 h-2.5 border-t border-r border-paper-borderDark pointer-events-none"></span>
+
+                <div class="flex items-center justify-between pb-3 mb-3 border-b border-paper-border/80">
+                    <div>
+                        <span class="text-[11px] uppercase tracking-widest text-ink-muted block">Bản Thảo II — Ciphertext</span>
+                        <h2 class="font-display text-lg font-bold text-ink-crimson">
+                            Chuỗi Mã Hóa Toán Học
+                        </h2>
+                    </div>
+                    <div class="flex items-center gap-1.5">
+                        <button id="copyCipherBtn" type="button" class="px-3 py-1.5 rounded-lg bg-ink-crimson/10 hover:bg-ink-crimson/15 border border-ink-crimson/35 text-xs font-semibold text-ink-crimson transition flex items-center gap-1.5" title="Sao chép chuỗi biểu thức toán học">
+                            <i class="fa-regular fa-copy text-[11px]"></i>
+                            <span>Sao chép</span>
+                        </button>
+                        <button id="clearCipherBtn" type="button" class="px-2.5 py-1.5 rounded-lg bg-paper-tinted hover:bg-red-50 border border-paper-border hover:border-ink-crimson/40 text-xs font-medium text-ink-secondary hover:text-ink-crimson transition" title="Xóa trắng">
+                            Xóa
+                        </button>
+                    </div>
+                </div>
+
+                <textarea
+                    id="cipherTextarea"
+                    rows="7"
+                    placeholder="Chuỗi biểu thức lượng giác, hằng đẳng thức và ký hiệu giải tích sẽ hiển thị tại đây. Dán mật mã toán học vào ô này để giải mã ngược..."
+                    class="w-full flex-1 bg-paper-cream/70 border border-paper-border rounded-lg p-3.5 font-math text-sm sm:text-[15.5px] text-ink-primary placeholder-ink-muted/60 focus:outline-none focus:bg-paper-ivory focus:border-ink-crimson/50 resize-none leading-relaxed transition"
+                ></textarea>
+
+                <div class="mt-2.5 flex items-center justify-between text-xs text-ink-muted">
+                    <span id="statusIndicator" class="text-ink-secondary">Sẵn sàng thực hiện phép biến đổi</span>
+                    <span id="cipherCount" class="font-mono font-medium text-ink-crimson">0 biểu thức</span>
+                </div>
+            </section>
+        </div>
+
+        <!-- THANH ĐIỀU KHIỂN TRUNG TÂM GỌN GÀNG -->
+        <div class="bg-paper-ivory border border-paper-border rounded-xl p-3.5 shadow-card flex flex-wrap items-center justify-center gap-3">
+            <button id="encodeBtn" type="button" class="flex-1 sm:flex-initial sm:min-w-[215px] py-2.5 px-6 rounded-lg bg-ink-crimson hover:bg-ink-crimsonHover text-white font-serif font-semibold text-base tracking-wide shadow-sm transition active:scale-[0.99] flex items-center justify-center gap-2">
+                <span>Đóng Mã Toán Học</span>
+                <i class="fa-solid fa-arrow-right text-xs opacity-90"></i>
+            </button>
+
+            <button id="decodeBtn" type="button" class="flex-1 sm:flex-initial sm:min-w-[215px] py-2.5 px-6 rounded-lg bg-ink-navy hover:bg-ink-navyHover text-white font-serif font-semibold text-base tracking-wide shadow-sm transition active:scale-[0.99] flex items-center justify-center gap-2">
+                <i class="fa-solid fa-arrow-left text-xs opacity-90"></i>
+                <span>Giải Mã Về Chữ</span>
+            </button>
+
+            <button id="roundTripBtn" type="button" class="py-2.5 px-4 rounded-lg bg-paper-tinted hover:bg-paper-border/60 border border-paper-border text-ink-primary font-serif font-semibold text-sm transition flex items-center justify-center gap-1.5" title="Đóng mã rồi giải mã ngược để kiểm chứng khớp 100% với bản gốc">
+                <i class="fa-solid fa-shield-halved text-xs text-ink-crimson"></i>
+                <span>Kiểm Chứng Toàn Vẹn</span>
+            </button>
+
+            <button id="swapBtn" type="button" class="py-2.5 px-3.5 rounded-lg bg-paper-tinted hover:bg-paper-border/60 border border-paper-border text-ink-secondary hover:text-ink-primary font-serif font-medium text-sm transition flex items-center justify-center gap-1.5" title="Hoán đổi nội dung hai ô">
+                <span>Hoán Đổi ⇄</span>
+            </button>
+        </div>
+
+        <!-- NGĂN KÉO THU GỌN (ACCORDION): BẢNG QUY CHIẾU KÝ HIỆU TOÁN HỌC -->
+        <section class="bg-paper-ivory border border-paper-border rounded-xl shadow-card overflow-hidden">
+            <button id="accordionToggle" type="button" aria-expanded="false" class="w-full px-5 py-3.5 flex items-center justify-between text-left hover:bg-paper-tinted/60 transition">
+                <div class="flex items-center gap-3">
+                    <span class="w-8 h-8 rounded-lg bg-paper-tinted border border-paper-border flex items-center justify-center font-math text-ink-crimson font-bold text-sm">
+                        ∀x
+                    </span>
+                    <div>
+                        <span class="font-display font-bold text-base text-ink-primary">Bảng Quy Chiếu Ký Hiệu Toán Học</span>
+                        <span class="hidden sm:inline text-xs text-ink-muted ml-2">(Nhấp vào từng thẻ để chèn nhanh ký tự vào bản thảo)</span>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2 text-xs text-ink-secondary font-medium">
+                    <span id="accordionLabel">Mở bảng tra cứu</span>
+                    <i id="accordionIcon" class="fa-solid fa-chevron-down transition-transform duration-200"></i>
+                </div>
+            </button>
+
+            <div id="accordionBody" class="hidden border-t border-paper-border p-5 bg-paper-cream/40">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+                    <div class="flex flex-wrap items-center gap-1.5 text-xs">
+                        <button type="button" data-filter="all" class="filter-tab px-3 py-1.5 rounded-md bg-ink-crimson text-white font-medium transition">Tất cả (216)</button>
+                        <button type="button" data-filter="lower" class="filter-tab px-3 py-1.5 rounded-md bg-paper-ivory border border-paper-border text-ink-primary hover:border-ink-crimson/40 transition">Chữ thường (a-z)</button>
+                        <button type="button" data-filter="upper" class="filter-tab px-3 py-1.5 rounded-md bg-paper-ivory border border-paper-border text-ink-primary hover:border-ink-crimson/40 transition">Chữ HOA (A-Z)</button>
+                        <button type="button" data-filter="vietnamese" class="filter-tab px-3 py-1.5 rounded-md bg-paper-ivory border border-paper-border text-ink-primary hover:border-ink-crimson/40 transition">Tiếng Việt có dấu (134)</button>
+                        <button type="button" data-filter="num_sym" class="filter-tab px-3 py-1.5 rounded-md bg-paper-ivory border border-paper-border text-ink-primary hover:border-ink-crimson/40 transition">Chữ số &amp; Dấu câu</button>
+                    </div>
+                    <input
+                        type="text"
+                        id="dictSearchInput"
+                        placeholder="Tìm ký tự hoặc công thức (vd: sin, ô, □)..."
+                        class="px-3 py-1.5 rounded-lg bg-paper-ivory border border-paper-border text-xs font-serif text-ink-primary placeholder-ink-muted focus:outline-none focus:border-ink-crimson/60 sm:w-64"
+                    >
+                </div>
+
+                <div id="dictGrid" class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8 gap-2 max-h-72 overflow-y-auto pr-1">
+                    <!-- Render động bằng JavaScript -->
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ===================================================================
+         CHÂN TRANG CỔ ĐIỂN TRANG TRỌNG
+    ==================================================================== -->
+    <footer class="border-t border-paper-border bg-paper-ivory/90 py-4 px-4 sm:px-6">
+        <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-ink-secondary">
+            <span class="font-serif italic">MathCipher — Codex Mathematicus &amp; Cryptographia (Bijective Engine v2.0)</span>
+            <span class="font-display font-semibold tracking-wide text-ink-primary">
+                Designed &amp; Engineered <span class="text-ink-crimson mx-1">•</span> <span class="italic text-ink-crimson text-sm">by mhl_atp</span>
+            </span>
+        </div>
+    </footer>
+
+    <!-- Vùng hiển thị thông báo Toast cổ điển -->
+    <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <script>
+        /**
+         * =========================================================================
+         * BỘ TỪ ĐIỂN SONG ÁNH 1–1 ĐỘC NHẤT TUYỆT ĐỐI (MATHCIPHER BIJECTIVE ENGINE)
+         * Nguyên tắc thiết kế chống xung đột 100%:
+         * 1. Tuyệt đối KHÔNG chứa khoảng trắng (' ') bên trong bất kỳ biểu thức nào.
+         * 2. Tuyệt đối KHÔNG trùng lặp giữa bất kỳ hai ký tự nào (Set.size === Map.size).
+         * 3. Phân tách rõ ràng 4 nhóm: Chữ thường (a-z), Chữ HOA (A-Z), Tiếng Việt
+         *    có dấu (134 ký tự), Chữ số (0-9) & Dấu câu.
+         * 4. Giải mã sử dụng Greedy Longest-Match Scanner kết hợp chuẩn hóa khoảng
+         *    trắng quanh 6 toán tử nối xen kẽ: ` + `, ` · `, ` = `, ` → `, ` − `, ` ⊕ `.
+         * =========================================================================
+         */
+
+        // 1. Chữ thường không dấu (a-z): 26 biểu thức độc nhất
+        const LOWERCASE_MAP = {
+            'a': 'sin(α)',
+            'b': 'cos(β)',
+            'c': 'tan(γ)',
+            'd': 'cot(δ)',
+            'e': '(a+b)²',
+            'f': '(a-b)²',
+            'g': 'a²-b²',
+            'h': '(a+b)³',
+            'i': '(a-b)³',
+            'j': 'a³+b³',
+            'k': 'a³-b³',
+            'l': 'b²-4ac',
+            'm': '∑_{k=1}^n',
+            'n': '∫_0^∞',
+            'o': 'πr²',
+            'p': 'Δx',
+            'q': '√(x²+y²)',
+            'r': '∂y/∂x',
+            's': '∇×F',
+            't': 'lim_{x→0}',
+            'u': 'e^{iπ}',
+            'v': 'log_2(n)',
+            'w': 'det(A)',
+            'x': '∀x∈ℝ',
+            'y': '∃y∈ℕ',
+            'z': '∞'
+        };
+
+        // 2. Chữ HOA không dấu (A-Z): 26 biểu thức độc nhất hoàn toàn khác chữ thường
+        const UPPERCASE_MAP = {
+            'A': 'sin²(α)+cos²(α)',
+            'B': 'sec(θ)',
+            'C': 'csc(φ)',
+            'D': 'arctan(x)',
+            'E': '(x+y+z)²',
+            'F': '(a+b)(a-b)',
+            'G': 'a³+b³+c³-3abc',
+            'H': '∑_{n=1}^∞',
+            'I': '∮_C(F·dr)',
+            'J': '∬_D(dA)',
+            'K': '∂²u/∂t²',
+            'L': '∇²φ',
+            'M': 'λ_1+λ_2',
+            'N': '∏_{i=1}^n',
+            'O': '2πR',
+            'P': 'ΔABC',
+            'Q': '∛(a³+b³)',
+            'R': 'ℝ^n',
+            'S': '⊆',
+            'T': 'lim_{n→∞}',
+            'U': '∪_{i=1}^k',
+            'V': '∩_{i=1}^k',
+            'W': 'Ω',
+            'X': '⊕',
+            'Y': '⊗',
+            'Z': 'ℤ'
+        };
+
+        // 3. Tiếng Việt có dấu đầy đủ 134 ký tự (67 chữ thường + 67 chữ HOA)
+        // Quy tắc hậu tố toán học chuẩn hóa không bao giờ trùng lặp:
+        // - Mũ/Trăng/Móc: â/Â -> [^], ă/Ă -> [˘], ê/Ê -> [^], ô/Ô -> [^], ơ/Ơ -> [*], ư/Ư -> [*]
+        // - Thanh điệu: Sắc -> ′, Huyền -> ‵, Hỏi -> ¿, Ngã -> ~, Nặng -> ̣
+        // - Chữ Đ/đ: đ -> ℏ, Đ -> ℍ
+        const VIETNAMESE_SPECS = [
+            // Nguyên âm A (10)
+            ['á', 'a', '', '′'], ['à', 'a', '', '‵'], ['ả', 'a', '', '¿'], ['ã', 'a', '', '~'], ['ạ', 'a', '', '̣'],
+            ['Á', 'A', '', '′'], ['À', 'A', '', '‵'], ['Ả', 'A', '', '¿'], ['Ã', 'A', '', '~'], ['Ạ', 'A', '', '̣'],
+            // Nguyên âm Ă (12)
+            ['ă', 'a', '˘', ''], ['ắ', 'a', '˘', '′'], ['ằ', 'a', '˘', '‵'], ['ẳ', 'a', '˘', '¿'], ['ẵ', 'a', '˘', '~'], ['ặ', 'a', '˘', '̣'],
+            ['Ă', 'A', '˘', ''], ['Ắ', 'A', '˘', '′'], ['Ằ', 'A', '˘', '‵'], ['Ẳ', 'A', '˘', '¿'], ['Ẵ', 'A', '˘', '~'], ['Ặ', 'A', '˘', '̣'],
+            // Nguyên âm Â (12)
+            ['â', 'a', '^', ''], ['ấ', 'a', '^', '′'], ['ầ', 'a', '^', '‵'], ['ẩ', 'a', '^', '¿'], ['ẫ', 'a', '^', '~'], ['ậ', 'a', '^', '̣'],
+            ['Â', 'A', '^', ''], ['Ấ', 'A', '^', '′'], ['Ầ', 'A', '^', '‵'], ['Ẩ', 'A', '^', '¿'], ['Ẫ', 'A', '^', '~'], ['Ậ', 'A', '^', '̣'],
+            // Nguyên âm E (10)
+            ['é', 'e', '', '′'], ['è', 'e', '', '‵'], ['ẻ', 'e', '', '¿'], ['ẽ', 'e', '', '~'], ['ẹ', 'e', '', '̣'],
+            ['É', 'E', '', '′'], ['È', 'E', '', '‵'], ['Ẻ', 'E', '', '¿'], ['Ẽ', 'E', '', '~'], ['Ẹ', 'E', '', '̣'],
+            // Nguyên âm Ê (12)
+            ['ê', 'e', '^', ''], ['ế', 'e', '^', '′'], ['ề', 'e', '^', '‵'], ['ể', 'e', '^', '¿'], ['ễ', 'e', '^', '~'], ['ệ', 'e', '^', '̣'],
+            ['Ê', 'E', '^', ''], ['Ế', 'E', '^', '′'], ['Ề', 'E', '^', '‵'], ['Ể', 'E', '^', '¿'], ['Ễ', 'E', '^', '~'], ['Ệ', 'E', '^', '̣'],
+            // Nguyên âm I (10)
+            ['í', 'i', '', '′'], ['ì', 'i', '', '‵'], ['ỉ', 'i', '', '¿'], ['ĩ', 'i', '', '~'], ['ị', 'i', '', '̣'],
+            ['Í', 'I', '', '′'], ['Ì', 'I', '', '‵'], ['Ỉ', 'I', '', '¿'], ['Ĩ', 'I', '', '~'], ['Ị', 'I', '', '̣'],
+            // Nguyên âm O (10)
+            ['ó', 'o', '', '′'], ['ò', 'o', '', '‵'], ['ỏ', 'o', '', '¿'], ['õ', 'o', '', '~'], ['ọ', 'o', '', '̣'],
+            ['Ó', 'O', '', '′'], ['Ò', 'O', '', '‵'], ['Ỏ', 'O', '', '¿'], ['Õ', 'O', '', '~'], ['Ọ', 'O', '', '̣'],
+            // Nguyên âm Ô (12)
+            ['ô', 'o', '^', ''], ['ố', 'o', '^', '′'], ['ồ', 'o', '^', '‵'], ['ổ', 'o', '^', '¿'], ['ỗ', 'o', '^', '~'], ['ộ', 'o', '^', '̣'],
+            ['Ô', 'O', '^', ''], ['Ố', 'O', '^', '′'], ['Ồ', 'O', '^', '‵'], ['Ổ', 'O', '^', '¿'], ['Ỗ', 'O', '^', '~'], ['Ộ', 'O', '^', '̣'],
+            // Nguyên âm Ơ (12)
+            ['ơ', 'o', '*', ''], ['ớ', 'o', '*', '′'], ['ờ', 'o', '*', '‵'], ['ở', 'o', '*', '¿'], ['ỡ', 'o', '*', '~'], ['ợ', 'o', '*', '̣'],
+            ['Ơ', 'O', '*', ''], ['Ớ', 'O', '*', '′'], ['Ờ', 'O', '*', '‵'], ['Ở', 'O', '*', '¿'], ['Ỡ', 'O', '*', '~'], ['Ợ', 'O', '*', '̣'],
+            // Nguyên âm U (10)
+            ['ú', 'u', '', '′'], ['ù', 'u', '', '‵'], ['ủ', 'u', '', '¿'], ['ũ', 'u', '', '~'], ['ụ', 'u', '', '̣'],
+            ['Ú', 'U', '', '′'], ['Ù', 'U', '', '‵'], ['Ủ', 'U', '', '¿'], ['Ũ', 'U', '', '~'], ['Ụ', 'U', '', '̣'],
+            // Nguyên âm Ư (12)
+            ['ư', 'u', '*', ''], ['ứ', 'u', '*', '′'], ['ừ', 'u', '*', '‵'], ['ử', 'u', '*', '¿'], ['ữ', 'u', '*', '~'], ['ự', 'u', '*', '̣'],
+            ['Ư', 'U', '*', ''], ['Ứ', 'U', '*', '′'], ['Ừ', 'U', '*', '‵'], ['Ử', 'U', '*', '¿'], ['Ữ', 'U', '*', '~'], ['Ự', 'U', '*', '̣'],
+            // Nguyên âm Y (10)
+            ['ý', 'y', '', '′'], ['ỳ', 'y', '', '‵'], ['ỷ', 'y', '', '¿'], ['ỹ', 'y', '', '~'], ['ỵ', 'y', '', '̣'],
+            ['Ý', 'Y', '', '′'], ['Ỳ', 'Y', '', '‵'], ['Ỷ', 'Y', '', '¿'], ['Ỹ', 'Y', '', '~'], ['Ỵ', 'Y', '', '̣']
+        ];
+
+        // 4. Chữ số (0-9) & Dấu câu / Khoảng trắng
+        const NUM_SYM_MAP = {
+            '0': '∅',
+            '1': '1!',
+            '2': '√4',
+            '3': '√9',
+            '4': '2²',
+            '5': '√25',
+            '6': '3!',
+            '7': '2³-1',
+            '8': '2³',
+            '9': '3²',
+            ' ': '□',     // Ký hiệu Q.E.D trong toán học cổ điển
+            '.': '∴',
+            ',': '∵',
+            '!': '‼',
+            '?': '≟',
+            ':': '∶',
+            ';': '⁏',
+            '-': '⊖',
+            '–': '⊟',
+            '—': '⊞',
+            '(': '⟦',
+            ')': '⟧',
+            '[': '⟨',
+            ']': '⟩',
+            '{': '⦃',
+            '}': '⦄',
+            '"': '″',
+            "'": '′₀',
+            '/': '÷',
+            '\\': '∖',
+            '+': '∔',
+            '=': '≡',
+            '*': '⋆',
+            '%': '‰',
+            '@': '⊙',
+            '#': '♯',
+            '&': '∧',
+            '|': '∣',
+            '<': '≺',
+            '>': '≻',
+            '~': '≈',
+            '^': '⋀',
+            '_': '₋'
+        };
+
+        // Bộ 6 toán tử nối xen kẽ có khoảng trắng hai bên
+        const CONNECTORS = [' + ', ' · ', ' = ', ' → ', ' − ', ' ⊕ '];
+        const CONNECTOR_SYMBOLS = ['+', '·', '=', '→', '−', '⊕'];
+
+        // Khởi tạo cấu trúc song ánh 1-1
+        const CHAR_TO_EXPR = new Map();
+        const EXPR_TO_CHAR = new Map();
+        const DICTIONARY_ITEMS = [];
+
+        function addBijectionEntry(char, expr, category) {
+            CHAR_TO_EXPR.set(char, expr);
+            EXPR_TO_CHAR.set(expr, char);
+            DICTIONARY_ITEMS.push({ char, expr, category });
+        }
+
+        // Nạp nhóm 1: Chữ thường a-z
+        Object.entries(LOWERCASE_MAP).forEach(([ch, expr]) => {
+            addBijectionEntry(ch, expr, 'lower');
+        });
+
+        // Nạp nhóm 2: Chữ HOA A-Z
+        Object.entries(UPPERCASE_MAP).forEach(([ch, expr]) => {
+            addBijectionEntry(ch, expr, 'upper');
+        });
+
+        // Nạp nhóm 3: Chữ Đ/đ và toàn bộ 132 nguyên âm tiếng Việt có dấu
+        addBijectionEntry('đ', 'ℏ', 'vietnamese');
+        addBijectionEntry('Đ', 'ℍ', 'vietnamese');
+
+        VIETNAMESE_SPECS.forEach(([vnChar, baseKey, modMark, toneMark]) => {
+            const baseExpr = CHAR_TO_EXPR.get(baseKey);
+            const suffix = modMark ? `[${modMark}]${toneMark}` : `${toneMark}`;
+            const fullExpr = `${baseExpr}${suffix}`;
+            addBijectionEntry(vnChar, fullExpr, 'vietnamese');
+        });
+
+        // Nạp nhóm 4: Chữ số và dấu câu
+        Object.entries(NUM_SYM_MAP).forEach(([ch, expr]) => {
+            addBijectionEntry(ch, expr, 'num_sym');
+        });
+
+        // TỰ KIỂM CHỨNG TÍNH DUY NHẤT 100% CỦA TỪ ĐIỂN (SELF-VERIFICATION ASSERTION)
+        (function verifyBijectionUniqueness() {
+            const uniqueValues = new Set(CHAR_TO_EXPR.values());
+            if (uniqueValues.size !== CHAR_TO_EXPR.size || EXPR_TO_CHAR.size !== CHAR_TO_EXPR.size) {
+                throw new Error(`Lỗi nghiêm trọng: Phát hiện trùng lặp ánh xạ! Keys=${CHAR_TO_EXPR.size}, UniqueValues=${uniqueValues.size}`);
+            }
+            for (const expr of uniqueValues) {
+                if (expr.includes(' ')) {
+                    throw new Error(`Lỗi nghiêm trọng: Biểu thức chứa khoảng trắng: "${expr}"`);
+                }
+            }
+        })();
+
+        // Danh sách biểu thức sắp xếp theo độ dài giảm dần cho bộ quét Greedy Longest-Match
+        const SORTED_EXPRESSIONS = Array.from(EXPR_TO_CHAR.keys()).sort((a, b) => b.length - a.length);
+
+        /**
+         * ĐÓNG MÃ (ENCODE): Văn bản gốc -> Chuỗi biểu thức toán học xen kẽ
+         * - Xử lý từng dòng độc lập để bảo toàn nguyên vẹn dấu xuống dòng `\n`.
+         * - Nối các biểu thức trên cùng một dòng bằng 6 toán tử nối xen kẽ:
+         *   ` + `, ` · `, ` = `, ` → `, ` − `, ` ⊕ `.
+         * - Ký tự Unicode lạ ngoài từ điển được bọc an toàn dạng `[U+XXXX]`.
+         */
+        function encodeText(rawText) {
+            if (!rawText) {
+                return { cipher: '', charCount: 0, tokenCount: 0 };
+            }
+
+            const normalized = rawText.normalize('NFC');
+            const lines = normalized.split('\n');
+            let totalChars = 0;
+            let totalTokens = 0;
+
+            const encodedLines = lines.map(line => {
+                const chars = Array.from(line);
+                totalChars += chars.length;
+
+                const lineTokens = chars.map(ch => {
+                    if (CHAR_TO_EXPR.has(ch)) {
+                        return CHAR_TO_EXPR.get(ch);
+                    }
+                    const hex = ch.codePointAt(0).toString(16).toUpperCase().padStart(4, '0');
+                    return `[U+${hex}]`;
+                });
+
+                totalTokens += lineTokens.length;
+
+                let lineResult = '';
+                for (let i = 0; i < lineTokens.length; i++) {
+                    lineResult += lineTokens[i];
+                    if (i < lineTokens.length - 1) {
+                        lineResult += CONNECTORS[i % CONNECTORS.length];
+                    }
+                }
+                return lineResult;
+            });
+
+            return {
+                cipher: encodedLines.join('\n'),
+                charCount: totalChars + (lines.length - 1),
+                tokenCount: totalTokens
+            };
+        }
+
+        /**
+         * GIẢI MÃ (DECODE): Chuỗi biểu thức toán học -> Văn bản nguyên bản 100%
+         * Sử dụng bộ quét Greedy Longest-Match từ trái sang phải trên từng dòng:
+         * - Luôn ưu tiên khớp biểu thức dài nhất trong từ điển trước (ví dụ khớp
+         *   `πr²[^]` hoặc `sin²(α)+cos²(α)` trước khi xét các tiền tố ngắn hơn),
+         *   sau đó tiêu thụ đúng 1 toán tử nối ở ranh giới giữa hai biểu thức.
+         * - Hoạt động hoàn hảo cả khi có khoảng trắng chuẩn lẫn khi người dùng
+         *   vô tình xóa mất khoảng trắng quanh toán tử nối.
+         */
+        function decodeCipher(cipherText) {
+            if (!cipherText) {
+                return { plain: '', charCount: 0, tokenCount: 0, success: true };
+            }
+
+            const lines = cipherText.split('\n');
+            let totalTokens = 0;
+            let hasAnyContent = false;
+
+            const decodedLines = lines.map(line => {
+                const len = line.length;
+                let pos = 0;
+                let linePlain = '';
+
+                while (pos < len) {
+                    // Bỏ qua khoảng trắng phân cách
+                    while (pos < len && (line[pos] === ' ' || line[pos] === '\t' || line[pos] === '\r')) {
+                        pos++;
+                    }
+                    if (pos >= len) break;
+
+                    hasAnyContent = true;
+
+                    // 1. Kiểm tra khung Unicode dự phòng [U+XXXX]
+                    if (line[pos] === '[' && line.startsWith('[U+', pos)) {
+                        const closeIdx = line.indexOf(']', pos + 3);
+                        if (closeIdx !== -1) {
+                            const hexPart = line.slice(pos + 3, closeIdx);
+                            if (/^[0-9a-fA-F]{4,6}$/.test(hexPart)) {
+                                const cp = parseInt(hexPart, 16);
+                                linePlain += String.fromCodePoint(cp);
+                                totalTokens++;
+                                pos = closeIdx + 1;
+                                pos = consumeConnector(line, pos);
+                                continue;
+                            }
+                        }
+                    }
+
+                    // 2. Quét Greedy Longest-Match trong từ điển biểu thức toán học
+                    let matchedExpr = null;
+                    for (let i = 0; i < SORTED_EXPRESSIONS.length; i++) {
+                        const candidate = SORTED_EXPRESSIONS[i];
+                        if (line.startsWith(candidate, pos)) {
+                            matchedExpr = candidate;
+                            break;
+                        }
+                    }
+
+                    if (matchedExpr !== null) {
+                        linePlain += EXPR_TO_CHAR.get(matchedExpr);
+                        totalTokens++;
+                        pos += matchedExpr.length;
+                        pos = consumeConnector(line, pos);
+                    } else {
+                        // Nếu gặp ký tự nhiễu không thuộc biểu thức, tiến 1 bước an toàn
+                        pos++;
+                    }
+                }
+
+                return linePlain;
+            });
+
+            const finalPlain = decodedLines.join('\n');
+            return {
+                plain: finalPlain,
+                charCount: Array.from(finalPlain).length,
+                tokenCount: totalTokens,
+                success: !hasAnyContent || totalTokens > 0
+            };
+        }
+
+        /**
+         * Tiêu thụ đúng 1 toán tử nối xen kẽ (` + `, ` · `, ` = `, ` → `, ` − `, ` ⊕ `)
+         * ngay sau khi khớp xong một biểu thức token, tránh ăn nhầm sang biểu thức kế tiếp.
+         */
+        function consumeConnector(line, startPos) {
+            const len = line.length;
+            let p = startPos;
+
+            // Bỏ qua khoảng trắng ngay sau token
+            while (p < len && (line[p] === ' ' || line[p] === '\t')) {
+                p++;
+            }
+
+            if (p < len && CONNECTOR_SYMBOLS.includes(line[p])) {
+                // Kiểm tra trường hợp đặc biệt: nếu ký tự nối là `⊕` nhưng đằng sau KHÔNG có
+                // khoảng trắng và không còn ký tự nào (hoặc `⊕` chính là token tiếp theo)
+                // Vì `⊕` cũng đại diện cho chữ `X` hoa, ta phân biệt dựa vào khoảng trắng bao quanh
+                // hoặc việc còn biểu thức phía sau:
+                const ch = line[p];
+                const hasLeadingSpace = p > startPos;
+                const hasTrailingSpace = (p + 1 < len) && (line[p + 1] === ' ' || line[p + 1] === '\t');
+
+                if (ch !== '⊕' || (hasLeadingSpace && hasTrailingSpace)) {
+                    p++; // Tiêu thụ 1 toán tử nối
+                    while (p < len && (line[p] === ' ' || line[p] === '\t')) {
+                        p++;
+                    }
+                }
+            }
+            return p;
+        }
+
+        // =========================================================================
+        // ĐIỀU KHIỂN GIAO DIỆN & TƯƠNG TÁC NGƯỜI DÙNG
+        // =========================================================================
+
+        const plainTextarea = document.getElementById('plainTextarea');
+        const cipherTextarea = document.getElementById('cipherTextarea');
+        const autoSyncCheck = document.getElementById('autoSyncCheck');
+        const plainCount = document.getElementById('plainCount');
+        const cipherCount = document.getElementById('cipherCount');
+        const statusIndicator = document.getElementById('statusIndicator');
+        const integrityBadge = document.getElementById('integrityBadge');
+
+        let isProgrammaticUpdate = false;
+
+        function updateCounters(pLen, cLen) {
+            plainCount.textContent = `${pLen} ký tự`;
+            cipherCount.textContent = `${cLen} biểu thức`;
+        }
+
+        function handleEncode(notify = false) {
+            const text = plainTextarea.value;
+            if (!text) {
+                cipherTextarea.value = '';
+                updateCounters(0, 0);
+                statusIndicator.textContent = 'Sẵn sàng thực hiện phép biến đổi';
+                return;
+            }
+            const res = encodeText(text);
+            cipherTextarea.value = res.cipher;
+            updateCounters(res.charCount, res.tokenCount);
+            statusIndicator.innerHTML = `<span class="text-ink-crimson font-semibold">✓ Đã đóng mã ${res.charCount} ký tự thành ${res.tokenCount} biểu thức</span>`;
+            if (notify) {
+                showToast('Đã đóng mã văn bản sang chuỗi biểu thức toán học.');
+            }
+        }
+
+        function handleDecode(notify = false) {
+            const cipher = cipherTextarea.value;
+            if (!cipher || !cipher.trim()) {
+                plainTextarea.value = '';
+                updateCounters(0, 0);
+                statusIndicator.textContent = 'Sẵn sàng thực hiện phép biến đổi';
+                return;
+            }
+            const res = decodeCipher(cipher);
+            if (!res.success) {
+                statusIndicator.innerHTML = `<span class="text-ink-crimson font-semibold">⚠ Không nhận diện được biểu thức toán học hợp lệ</span>`;
+                if (notify) {
+                    showToast('Chuỗi nhập vào không chứa biểu thức toán học hợp lệ.');
+                }
+                return;
+            }
+            plainTextarea.value = res.plain;
+            updateCounters(res.charCount, res.tokenCount);
+            statusIndicator.innerHTML = `<span class="text-ink-navy font-semibold">✓ Đã giải mã chính xác ${res.tokenCount} biểu thức → ${res.charCount} ký tự</span>`;
+            if (notify) {
+                showToast('Đã giải mã biểu thức về văn bản nguyên bản 100%.');
+            }
+        }
+
+        // Lắng nghe nhập liệu 2 chiều
+        plainTextarea.addEventListener('input', () => {
+            if (isProgrammaticUpdate) return;
+            isProgrammaticUpdate = true;
+            if (autoSyncCheck.checked) {
+                handleEncode(false);
+            } else {
+                plainCount.textContent = `${Array.from(plainTextarea.value).length} ký tự`;
+            }
+            isProgrammaticUpdate = false;
+        });
+
+        cipherTextarea.addEventListener('input', () => {
+            if (isProgrammaticUpdate) return;
+            isProgrammaticUpdate = true;
+            if (autoSyncCheck.checked) {
+                handleDecode(false);
+            } else {
+                const decoded = decodeCipher(cipherTextarea.value);
+                cipherCount.textContent = `${decoded.tokenCount} biểu thức`;
+            }
+            isProgrammaticUpdate = false;
+        });
+
+        // Các nút hành động chính
+        document.getElementById('encodeBtn').addEventListener('click', () => handleEncode(true));
+        document.getElementById('decodeBtn').addEventListener('click', () => handleDecode(true));
+
+        // Nút Kiểm Chứng Toàn Vẹn (Round-Trip Test)
+        document.getElementById('roundTripBtn').addEventListener('click', () => {
+            const original = plainTextarea.value.normalize('NFC');
+            if (!original) {
+                showToast('Vui lòng nhập văn bản vào ô bên trái để kiểm chứng.');
+                return;
+            }
+            const encoded = encodeText(original);
+            const decoded = decodeCipher(encoded.cipher);
+            cipherTextarea.value = encoded.cipher;
+            updateCounters(decoded.charCount, encoded.tokenCount);
+
+            if (decoded.plain === original) {
+                statusIndicator.innerHTML = `<span class="text-emerald-800 font-semibold">✔ Kiểm chứng Round-Trip thành công: Khớp 100% (${decoded.charCount}/${Array.from(original).length} ký tự)</span>`;
+                showToast('Kiểm chứng thành công: Bản giải mã trùng khớp 100% tuyệt đối với bản gốc!');
+            } else {
+                statusIndicator.innerHTML = `<span class="text-ink-crimson font-semibold">✘ Phát hiện sai lệch ký tự!</span>`;
+                showToast('Cảnh báo: Có sự sai lệch giữa bản gốc và bản giải mã.');
+            }
+        });
+
+        // Nút Hoán Đổi ⇄
+        document.getElementById('swapBtn').addEventListener('click', () => {
+            const leftVal = plainTextarea.value;
+            const rightVal = cipherTextarea.value;
+            plainTextarea.value = rightVal;
+            cipherTextarea.value = leftVal;
+            updateCounters(
+                Array.from(plainTextarea.value).length,
+                decodeCipher(cipherTextarea.value).tokenCount
+            );
+            statusIndicator.textContent = 'Đã hoán đổi nội dung giữa hai ô bản thảo';
+            showToast('Đã hoán đổi nội dung hai khung.');
+        });
+
+        // Nút Dán / Nạp trích dẫn mẫu vào ô Plaintext
+        const SAMPLE_TEXTS = [
+            "Tôi yêu toán",
+            "Trăm năm trong cõi người ta, chữ tài chữ mệnh khéo là ghét nhau! 0123456789",
+            "Toán học là nữ hoàng của các ngành khoa học — Carl Friedrich Gauss.",
+            "Đặng Thái Sơn & Ngô Bảo Châu: Tự hào trí tuệ Việt Nam (100%)."
+        ];
+        let sampleIdx = 1;
+
+        document.getElementById('pastePlainBtn').addEventListener('click', async () => {
+            try {
+                if (navigator.clipboard && navigator.clipboard.readText) {
+                    const clipText = await navigator.clipboard.readText();
+                    if (clipText) {
+                        plainTextarea.value = clipText;
+                        handleEncode(false);
+                        showToast('Đã dán nội dung từ bộ nhớ tạm.');
+                        return;
+                    }
+                }
+            } catch (_) {
+                // Nếu trình duyệt chặn quyền đọc clipboard trong iframe, chuyển sang nạp câu mẫu kế tiếp
+            }
+            plainTextarea.value = SAMPLE_TEXTS[sampleIdx % SAMPLE_TEXTS.length];
+            sampleIdx++;
+            handleEncode(false);
+            showToast('Đã nạp câu mẫu kiểm thử tiếng Việt.');
+        });
+
+        // Nút Sao chép an toàn qua document.execCommand('copy')
+        function copyTextareaContent(el, label) {
+            if (!el.value.trim()) {
+                showToast(`Chưa có ${label} để sao chép.`);
+                return;
+            }
+            el.select();
+            el.setSelectionRange(0, 999999);
+            try {
+                document.execCommand('copy');
+                showToast(`Đã sao chép ${label} vào bộ nhớ tạm.`);
+            } catch (e) {
+                showToast('Không thể sao chép tự động, vui lòng nhấn Ctrl+C.');
+            }
+            window.getSelection()?.removeAllRanges();
+        }
+
+        document.getElementById('copyPlainBtn').addEventListener('click', () => {
+            copyTextareaContent(plainTextarea, 'văn bản gốc');
+        });
+
+        document.getElementById('copyCipherBtn').addEventListener('click', () => {
+            copyTextareaContent(cipherTextarea, 'chuỗi mã hóa toán học');
+        });
+
+        // Nút Xóa từng khung
+        document.getElementById('clearPlainBtn').addEventListener('click', () => {
+            plainTextarea.value = '';
+            if (autoSyncCheck.checked) cipherTextarea.value = '';
+            updateCounters(0, 0);
+            statusIndicator.textContent = 'Đã xóa trắng bản thảo';
+        });
+
+        document.getElementById('clearCipherBtn').addEventListener('click', () => {
+            cipherTextarea.value = '';
+            if (autoSyncCheck.checked) plainTextarea.value = '';
+            updateCounters(0, 0);
+            statusIndicator.textContent = 'Đã xóa trắng chuỗi mã hóa';
+        });
+
+        // =========================================================================
+        // NGĂN KÉO BẢNG QUY CHIẾU KÝ HIỆU TOÁN HỌC
+        // =========================================================================
+
+        const accordionToggle = document.getElementById('accordionToggle');
+        const accordionBody = document.getElementById('accordionBody');
+        const accordionIcon = document.getElementById('accordionIcon');
+        const accordionLabel = document.getElementById('accordionLabel');
+        const dictGrid = document.getElementById('dictGrid');
+        const dictSearchInput = document.getElementById('dictSearchInput');
+        const filterTabs = document.querySelectorAll('.filter-tab');
+
+        let activeFilter = 'all';
+
+        accordionToggle.addEventListener('click', () => {
+            const isClosed = accordionBody.classList.contains('hidden');
+            accordionBody.classList.toggle('hidden');
+            accordionToggle.setAttribute('aria-expanded', String(isClosed));
+            accordionIcon.classList.toggle('rotate-180', isClosed);
+            accordionLabel.textContent = isClosed ? 'Thu gọn bảng' : 'Mở bảng tra cứu';
+        });
+
+        function renderDictionary() {
+            const query = dictSearchInput.value.trim().toLowerCase();
+            dictGrid.innerHTML = '';
+
+            const filtered = DICTIONARY_ITEMS.filter(item => {
+                const matchCat = activeFilter === 'all' || item.category === activeFilter;
+                if (!matchCat) return false;
+                if (!query) return true;
+                const charLabel = item.char === ' ' ? 'space khoảng trắng' : item.char.toLowerCase();
+                return charLabel.includes(query) || item.expr.toLowerCase().includes(query);
+            });
+
+            if (filtered.length === 0) {
+                dictGrid.innerHTML = `<div class="col-span-full py-6 text-center text-sm italic text-ink-muted">Không tìm thấy ký hiệu nào khớp với "${dictSearchInput.value}".</div>`;
+                return;
+            }
+
+            const frag = document.createDocumentFragment();
+            filtered.forEach(item => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'p-2 rounded-lg bg-paper-ivory hover:bg-paper-tinted border border-paper-border hover:border-ink-crimson/60 transition flex flex-col items-center justify-center text-center group active:scale-95';
+                const displayChar = item.char === ' ' ? 'SPACE' : item.char;
+                btn.innerHTML = `
+                    <span class="font-serif font-bold text-sm ${item.char === ' ' ? 'text-ink-navy text-xs tracking-wider' : 'text-ink-primary'} group-hover:text-ink-crimson transition">${displayChar}</span>
+                    <span class="mt-0.5 font-math text-[11.5px] text-ink-secondary group-hover:text-ink-primary truncate max-w-full">${item.expr}</span>
+                `;
+                btn.title = `Nhấp để chèn "${displayChar}" (${item.expr})`;
+                btn.addEventListener('click', () => {
+                    plainTextarea.value += item.char;
+                    handleEncode(false);
+                    showToast(`Đã chèn "${displayChar}" → ${item.expr}`);
+                });
+                frag.appendChild(btn);
+            });
+
+            dictGrid.appendChild(frag);
+        }
+
+        filterTabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                activeFilter = tab.dataset.filter;
+                filterTabs.forEach(t => {
+                    t.classList.remove('bg-ink-crimson', 'text-white');
+                    t.classList.add('bg-paper-ivory', 'border', 'border-paper-border', 'text-ink-primary');
+                });
+                tab.classList.remove('bg-paper-ivory', 'border', 'border-paper-border', 'text-ink-primary');
+                tab.classList.add('bg-ink-crimson', 'text-white');
+                renderDictionary();
+            });
+        });
+
+        dictSearchInput.addEventListener('input', renderDictionary);
+
+        // =========================================================================
+        // THÔNG BÁO TOAST CỔ ĐIỂN
+        // =========================================================================
+
+        function showToast(message) {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            toast.className = 'px-4 py-2.5 rounded-lg bg-paper-ivory border border-paper-borderDark border-l-4 border-l-ink-crimson shadow-manuscript text-xs font-serif text-ink-primary flex items-center gap-2 transition-all duration-300 opacity-0 translate-y-2';
+            toast.innerHTML = `<span class="text-ink-crimson font-math font-bold">§</span><span>${message}</span>`;
+            container.appendChild(toast);
+
+            requestAnimationFrame(() => {
+                toast.classList.remove('opacity-0', 'translate-y-2');
+            });
+
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-2');
+                setTimeout(() => toast.remove(), 300);
+            }, 2400);
+        }
+
+        // =========================================================================
+        // TỰ KIỂM THỬ TOÀN VẸN LÚC KHỞI CHẠY (AUTOMATIC ROUND-TRIP SELF-TEST)
+        // =========================================================================
+
+        function runStartupSelfTests() {
+            const testCases = [
+                "Tôi yêu toán",
+                "Trăm năm trong cõi người ta, chữ tài chữ mệnh khéo là ghét nhau! 0123456789",
+                "Á À Ả Ã Ạ Ă Ắ Ằ Ẳ Ẵ Ặ Â Ấ Ầ Ẩ Ẫ Ậ Đ É È Ẻ Ẽ Ẹ Ê Ế Ề Ể Ễ Ệ Í Ì Ỉ Ĩ Ị Ó Ò Ỏ Õ Ọ Ô Ố Ồ Ổ Ỗ Ộ Ơ Ớ Ờ Ở Ỡ Ợ Ú Ù Ủ Ũ Ụ Ư Ứ Ừ Ử Ữ Ự Ý Ỳ Ỷ Ỹ Ỵ",
+                "á à ả ã ạ ă ắ ằ ẳ ẵ ặ â ấ ầ ẩ ẫ ậ đ é è ẻ ẽ ẹ ê ế ề ể ễ ệ í ì ỉ ĩ ị ó ò ỏ õ ọ ô ố ồ ổ ỗ ộ ơ ớ ờ ở ỡ ợ ú ù ủ ũ ụ ư ứ ừ ử ữ ự ý ỳ ỷ ỹ ỵ",
+                "ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnopqrstuvwxyz 0123456789 .,!?;:-()[]{}\"'/\\+=*%@#&|<>~^_"
+            ];
+
+            let allPassed = true;
+            for (const tc of testCases) {
+                const normalizedTc = tc.normalize('NFC');
+                const enc = encodeText(normalizedTc);
+                const dec = decodeCipher(enc.cipher);
+                if (dec.plain !== normalizedTc) {
+                    allPassed = false;
+                    console.error('Round-Trip Test Failed:', { expected: normalizedTc, actual: dec.plain, cipher: enc.cipher });
+                }
+            }
+
+            if (allPassed) {
+                integrityBadge.innerHTML = `
+                    <span class="inline-block w-2 h-2 rounded-full bg-emerald-700"></span>
+                    <span>Đã kiểm chứng tự động <strong class="font-semibold text-ink-primary">${CHAR_TO_EXPR.size} ký tự độc nhất</strong> — Chính xác 100%</span>
+                `;
+            } else {
+                integrityBadge.innerHTML = `
+                    <span class="inline-block w-2 h-2 rounded-full bg-ink-crimson"></span>
+                    <span class="text-ink-crimson font-semibold">Cảnh báo kiểm thử hệ thống!</span>
+                `;
+            }
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            runStartupSelfTests();
+            renderDictionary();
+            plainTextarea.value = "Tôi yêu toán";
+            handleEncode(false);
+        });
+    </script>
+</body>
+</html>
